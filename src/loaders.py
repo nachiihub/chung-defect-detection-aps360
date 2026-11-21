@@ -21,7 +21,7 @@ def load_gc10(root =REPO / "data/raw/gc10"):
                 "source_image_id": img["file_name"],
                 "class_name": cats[ann["category_id"]],
                 "image_path": str(folder / img["file_name"]),
-                "bbox": ann["bbox"],        # [x, y, w, h] in pixels
+                "bbox": ann["bbox"],       
                 "role": "defect",
             })
     return rows
