@@ -6,3 +6,5 @@ data.zip
 data/raw/
 model_*
 *.csv
+*.png
+*.pt
