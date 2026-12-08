@@ -4,6 +4,7 @@
 
 import json
 from pathlib import Path
+import os
 
 REPO = Path(__file__).resolve().parents[1]
                                         
@@ -65,4 +66,22 @@ def load_neu(root = REPO / "data/raw/NEU-CLS"):
             "class_name": class_name, "image_path": str(p),
             "bbox": None, "role": "defect",
         })
+    return rows
+
+def load_manta():
+    """MANTA nut + screw TEST images only (external held-out test set, never used for training)."""
+    root = os.path.join(os.path.dirname(__file__), "..", "data", "raw", "manta")
+    rows = []
+    for part in ["nut", "screw"]:
+        test_dir = os.path.join(root, part, part, "test")
+        for class_name in sorted(os.listdir(test_dir)):
+            for f in sorted(os.listdir(os.path.join(test_dir, class_name))):
+                rows.append({
+                    "path": os.path.join(test_dir, class_name, f),
+                    "source": "manta",
+                    "category": part,                      # nut -> metal_nut models, screw -> screw models
+                    "class_name": class_name,
+                    "label": 0 if class_name == "good" else 1,
+                    "split": "test",
+                })
     return rows

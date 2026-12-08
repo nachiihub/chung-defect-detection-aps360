@@ -8,3 +8,25 @@ model_*
 *.csv
 *.png
 *.pt
+
+# Large or rebuildable outputs: error maps (~78 MB) and model checkpoints
+notebooks/error_maps.pt
+notebooks/checkpoints/
+
+# Small result files and figures ARE tracked, so every report table and figure
+# can be rebuilt from the repo (these lines override *.pt and *.png above)
+!notebooks/splits_mvtec.pt
+!notebooks/baseline_predictions.pt
+!notebooks/ae_predictions.pt
+!notebooks/stage1_predictions.pt
+!notebooks/stage2_predictions.pt
+!notebooks/cost_results.pt
+!notebooks/manta_predictions.pt
+!notebooks/*.png
+!notebooks/report_figures/*.png
+
+# Editor / OS files
+.vscode/
+.DS_Store
+Thumbs.db
+desktop.ini
