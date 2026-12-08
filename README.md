@@ -1,6 +1,6 @@
 # chung-defect-detection-aps360
 
-Cost-aware visual inspection of manufactured parts with a two-stage deep learning pipeline (APS360 course project, Henry Chung).
+Cost-aware visual inspection of manufactured parts with a two-stage deep learning pipeline.
 
 The pipeline decides to **ship or scrap** a part from one image, aiming for the lowest expected cost per part rather than the highest accuracy. Shipping a defective part (an escape) is assumed to cost 100 times as much as scrapping a good one (a false reject).
 
